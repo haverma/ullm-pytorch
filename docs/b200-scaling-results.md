@@ -7,8 +7,7 @@ versus **19.23 seconds** on one B200 and **18.66 seconds** on four. This is a
 **1.11x throughput increase** over one GPU, not a 2x increase. Four GPUs did not
 improve on two. Final validation losses differed by less than 0.00005.
 
-Measurements were collected on `ubuntu@151.106.165.224`, hostname `2507XLV0CU`,
-with NVIDIA driver 580.126.20, PyTorch 2.11.0+cu128, CUDA runtime 12.8, and
+Measurements were collected on a B200 node with NVIDIA driver 580.126.20, PyTorch 2.11.0+cu128, CUDA runtime 12.8, and
 NCCL 2.28.9. GPU topology reports NV18 connections between the GPUs used.
 These are single-node NVLink experiments; they do not test cross-node RDMA.
 
@@ -52,6 +51,73 @@ In the first single-GPU run, the lowest sampled validation loss was **3.609129
 at step 1,200**, followed by **3.609478 at step 1,300**. The experiment retained
 1,300 steps as requested. This does not establish a universal optimal stopping
 point, particularly because the schedule depends on the configured total steps.
+
+## How gradients are calculated and synchronized
+
+This experiment uses **single-node, multi-GPU DDP**, with one complete
+12,343,488-parameter model and optimizer per GPU. It splits examples across
+GPUs, not Transformer blocks: each rank runs all six blocks on its own local
+batch. Global batch 32 becomes 16 examples per rank on two GPUs or eight on four.
+
+Every update follows this sequence in [train_ddp.py](../train_ddp.py):
+
+1. Clear gradients and run forward on each rank's local batch.
+2. Compute local gradients with `loss.backward()`. DDP hooks launch NCCL
+   all-reduces as buckets of gradients become ready, overlapping communication
+   with the remaining backward computation where possible.
+3. Complete the required gradient synchronization before clipping and the
+   optimizer update. With equal local batch sizes and mean-reduced losses,
+   DDP's averaged gradients represent the global batch's mean gradient, up to
+   floating-point reduction differences.
+4. Each rank clips the synchronized gradients and independently applies the
+   same optimizer/scheduler update, keeping model replicas aligned.
+
+Communication therefore happens **during backward on every training update**;
+it is not deferred to `optimizer.step()`. Faster ranks can wait for peers in
+corresponding collectives. Communication that remains after gradient computation
+extends backward's critical path. This is separate from explicit barriers after
+rank-0 evaluation/generation and checkpoint writes.
+
+**These measured DDP runs do not use microbatch accumulation.** If accumulation
+were added, ordinary DDP backward would synchronize on every microbatch. To
+synchronize once per accumulated update, wrap both forward and backward for all
+but the final microbatch in `ddp.no_sync()`, scale losses appropriately, and
+perform one optimizer update after the final synchronized backward. This is an
+extension to try, not an optimization included in the reported timings.
+
+See PyTorch's [DDP design notes](https://docs.pytorch.org/docs/2.11/notes/ddp.html)
+and [`no_sync()` reference](https://docs.pytorch.org/docs/2.11/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.no_sync).
+
+## Why more GPUs provide only a small runtime gain
+
+The controlled comparison is **strong scaling**: total work stays fixed while
+more GPUs share it. Two GPUs improve whole-job runtime from 19.23 to 17.40 s
+(1.11x); four take 18.66 s (1.03x). Four are slower than two, though still slightly
+faster than one. Several costs limit the benefit:
+
+- **Less computation per GPU, similar gradient payload.** The local batch falls
+  from 32 to 16 to eight, but every replica still synchronizes gradients for the
+  full model. Its FP32 gradients contain about 49.37 MB (47.09 MiB) of values per
+  update; this is the tensor payload, not an exact count of bytes transmitted by
+  NCCL. Smaller local matrix operations can also use GPUs less efficiently.
+- **Communication and rank waiting.** NCCL work overlaps backward only to the
+  extent permitted by bucket readiness and available computation. The small
+  model/local batches provide limited work to hide it. The profiles below show
+  higher NCCL durations on several four-GPU ranks; those durations include peer
+  waiting and cannot be interpreted as pure NVLink transfer latency.
+- **Serial work and coordination.** Rank 0 alone performs validation, generation,
+  logging, and checkpoint writes. Other ranks wait at evaluation/checkpoint
+  barriers or subsequent collectives. Logged losses also use a separate scalar
+  all-reduce, and logging explicitly synchronizes CUDA.
+- **Setup relative to a short run.** Distributed initialization and DDP setup are
+  included in trainer runtime. With jobs lasting only about 17–19 seconds, these
+  costs matter; they are amortized differently in longer runs.
+
+The profiles support reduced per-rank computation, but do not assign an exact
+fraction of whole-job time to each cost. Kernel-duration sums are not wall time,
+so adding compute and NCCL columns does not reconstruct runtime. A larger
+workload or longer run may scale differently and requires another controlled
+measurement. These results do not measure cross-node network overhead.
 
 ## Memory
 
