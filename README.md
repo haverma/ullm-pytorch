@@ -11,6 +11,7 @@ distributed entry point, with `--batch-size` interpreted as the global batch.
 - [Single-GPU performance/debugging lab](experiments/single_gpu/README.md)
 - [Single-GPU B200 findings](findings/single-gpu-b200-2026-11-08/README.md)
 - [FineWeb data preparation, tokenization and input validation: step by step](docs/fineweb/README.md)
+- [FineWeb handoff: resume in a new chat and plan the next phase](docs/fineweb/HANDOFF.md)
 - [FineWeb corpus pipeline and conceptual breakdown](fineweb/README.md)
 - [FineWeb Exercise 1 execution and findings](findings/fineweb-exercise-1/README.md)
 

@@ -1,5 +1,8 @@
 # FineWeb data preparation, tokenization and input validation: step by step
 
+**Continuing in a new chat? Start with the [project handoff](HANDOFF.md).** It
+records dataset/environment details, current code limits and proposed next steps.
+
 This is the repository version of the answer to **“details of everything you did
 stepwise.”** It describes the implementation and B200 runs recorded on
 November 26, 2026; this walkthrough was added on December 3. The measurements

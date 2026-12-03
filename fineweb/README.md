@@ -1,5 +1,8 @@
 # FineWeb: from Parquet documents to distributed training batches
 
+For a new chat or the next phase, start with the
+[project handoff](../docs/fineweb/HANDOFF.md).
+
 This is the separate Exercise 1 input pipeline. `data.py`, `train.py`, and
 `train_ddp.py` retain their Tiny Shakespeare behavior. The shared Transformer
 is still `model.py`. FineWeb enters through `python -m fineweb.train`.
