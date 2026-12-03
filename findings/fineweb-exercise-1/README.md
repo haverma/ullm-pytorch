@@ -1,4 +1,10 @@
-# FineWeb Exercise 1 — execution and findings
+# FineWeb Exercise 1 — data preparation and input-validation findings
+
+**Scope:** corpus preprocessing, tokenization, replication, verification and
+input-pipeline validation. The short trainer runs below are integration smoke
+tests, not a sustained FineWeb model-training experiment. Any full training
+recipe, convergence/quality evaluation and training-performance results belong
+in separate documentation if that work is undertaken.
 
 Implementation date: November 26, 2026, Pacific time. Code and conceptual
 explanation: [fineweb/README.md](../../fineweb/README.md).

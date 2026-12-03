@@ -1,13 +1,26 @@
-# FineWeb phase: everything done, step by step
+# FineWeb data preparation, tokenization and input validation: step by step
 
 This is the repository version of the answer to **“details of everything you did
 stepwise.”** It describes the implementation and B200 runs recorded on
 November 26, 2026; this walkthrough was added on December 3. The measurements
 below are historical results, not new runs performed while writing this page.
 
-The result was a complete, verified FineWeb input pipeline on two B200 nodes,
-plus short training integration checks. Preparing the full corpus does not mean
-we trained a model on the full corpus.
+## Scope of this page
+
+**These steps cover preparing and validating the FineWeb data pipeline.** They
+include document splitting, tokenization, shard creation, replication and
+verification, distributed batch loading, and input-path measurements.
+
+The result was a complete, verified input pipeline on two B200 nodes. The short
+single-GPU and 16-GPU checks below performed a few optimizer updates only to
+verify that the prepared data feeds the trainer correctly. They are smoke tests,
+not a sustained model-training experiment; the final distributed check ran
+four updates and consumed 16,384 training token positions.
+
+**A full FineWeb training run, training recipe, convergence/quality evaluation
+and model-training performance study are outside this page's scope.** Any such
+work will be documented separately if undertaken. Preparing the entire corpus
+does not mean a model was trained on the entire corpus.
 
 For the design, read the [FineWeb conceptual README](../../fineweb/README.md).
 For the measured evidence, read the [findings](../../findings/fineweb-exercise-1/README.md).
@@ -254,9 +267,11 @@ completion. Full distributed checkpoint loading, per-rank RNG recovery and
 elastic world-size changes were not implemented. The tested guarantee here is
 data-cursor reconstruction, not complete training recovery.
 
-## 15. Ran bounded single-GPU and distributed training checks
+## 15. Validated trainer integration with short smoke tests
 
-Used the shared Transformer with the separate FineWeb trainer:
+Used the shared Transformer with the separate FineWeb trainer solely to check
+data integration. These runs are included as pipeline acceptance evidence,
+not as instructions or results for a full training experiment:
 
 | Check | Input | GPUs / updates | Model and batch | Result |
 |---|---|---|---|---|
@@ -343,6 +358,7 @@ execution's source fingerprints and Git base. Those hashes describe the files
 at execution time; documentation edits and the later publishing commit do not
 rewrite that historical provenance.
 
-The remaining work is realistic-model training/scaling, full distributed
-checkpoint recovery, and any scheduler/Slurm integration. This phase completed
-corpus preparation, correctness checks and bounded input/training integration.
+This page ends at corpus preparation and input-pipeline acceptance. Sustained
+model training/scaling, full distributed checkpoint recovery and any
+scheduler/Slurm integration are separate work; training configuration, results
+and quality evaluation will belong in separate documentation if undertaken.

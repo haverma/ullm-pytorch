@@ -4,6 +4,11 @@ This is the separate Exercise 1 input pipeline. `data.py`, `train.py`, and
 `train_ddp.py` retain their Tiny Shakespeare behavior. The shared Transformer
 is still `model.py`. FineWeb enters through `python -m fineweb.train`.
 
+**Scope:** data preparation, tokenization and input-pipeline validation. The
+trainer commands and short runs here are integration smoke tests. A sustained
+FineWeb model-training run, its recipe and quality/performance evaluation are
+outside this phase and will be documented separately if undertaken.
+
 For the implementation and execution account, read the
 [step-by-step walkthrough](../docs/fineweb/README.md). For measurements and
 limitations, read the [recorded findings](../findings/fineweb-exercise-1/README.md).
