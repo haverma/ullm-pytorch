@@ -1,0 +1,66 @@
+{
+  "advise-cold": {
+    "manifest_id": "4a21e988579fe48a0b9b15ae5ce100e25c472d0d5b23ba1b6d3076723029e9df",
+    "ranks": 16,
+    "ordering_version": "individual-shards-prototype",
+    "settings": {
+      "batches": 64,
+      "warmup_batches": 8,
+      "local_batch": 8,
+      "seq_length": 2048,
+      "workers": 2,
+      "prefetch": 2
+    },
+    "observed_input_tokens_per_second_estimate": 225580283.80374116,
+    "throughput_definition": "total tokens / slowest rank local measurement duration; not training throughput",
+    "loader_wait_median_ms": 0.7311649969778955,
+    "loader_wait_p95_ms": 1.092716003768146,
+    "h2d_median_ms": 0.07519999891519547,
+    "h2d_p95_ms": 0.17110399901866913,
+    "host_rss_sum_bytes": 38023131136,
+    "nodes": {
+      "node-a": {
+        "read_bytes_max": 44662784,
+        "write_bytes_max": 937984
+      },
+      "node-b": {
+        "read_bytes_max": 46137344,
+        "write_bytes_max": 258048
+      }
+    },
+    "assignment_and_shifts": "passed each measured and warmup batch on all ranks",
+    "caveat": "Advisory eviction; node counters overlap rank intervals and may include other activity"
+  },
+  "warm": {
+    "manifest_id": "4a21e988579fe48a0b9b15ae5ce100e25c472d0d5b23ba1b6d3076723029e9df",
+    "ranks": 16,
+    "ordering_version": "individual-shards-prototype",
+    "settings": {
+      "batches": 64,
+      "warmup_batches": 8,
+      "local_batch": 8,
+      "seq_length": 2048,
+      "workers": 2,
+      "prefetch": 2
+    },
+    "observed_input_tokens_per_second_estimate": 232375709.43245798,
+    "throughput_definition": "total tokens / slowest rank local measurement duration; not training throughput",
+    "loader_wait_median_ms": 0.6932090036571026,
+    "loader_wait_p95_ms": 0.9280350059270859,
+    "h2d_median_ms": 0.07160000130534172,
+    "h2d_p95_ms": 0.1753920018672943,
+    "host_rss_sum_bytes": 38030299136,
+    "nodes": {
+      "node-a": {
+        "read_bytes_max": 0,
+        "write_bytes_max": 7749632
+      },
+      "node-b": {
+        "read_bytes_max": 0,
+        "write_bytes_max": 7868416
+      }
+    },
+    "assignment_and_shifts": "passed each measured and warmup batch on all ranks",
+    "caveat": "Advisory eviction; node counters overlap rank intervals and may include other activity"
+  }
+}

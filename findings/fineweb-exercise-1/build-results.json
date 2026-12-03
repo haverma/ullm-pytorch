@@ -1,0 +1,170 @@
+{
+  "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+  "total_tokens": 102833259762,
+  "node_a": {
+    "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+    "build_id": "031930815222483d979894a6dfcc396ec4efdbd495a9d9fc00351966dbd30a65",
+    "source_count": 150,
+    "complete": true,
+    "own_source_count": 75,
+    "node_index": 0,
+    "preparation_exit_code": "0",
+    "documents": 147639585,
+    "skipped_empty_or_null": 0,
+    "train_tokens": 101806196600,
+    "validation_tokens": 1027063162,
+    "shard_count": 3395,
+    "token_bytes": 205666519524,
+    "document_index_bytes": 8415456345,
+    "local_integrity_verification": {
+      "complete": true,
+      "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+      "side": "canonical-node",
+      "source_count": 150,
+      "verified_sha256": true
+    },
+    "preparation_wall_seconds_including_monitor_shutdown": 995.288355588913,
+    "own_tokens_per_second": 51673713.662176505,
+    "own_source_cpu_seconds": 24765.740669,
+    "peak_sampled_preparation_rss_bytes": 4993064960,
+    "last_sampled_node_disk_delta": {
+      "read_count": 475,
+      "write_count": 1610331,
+      "read_bytes": 45256704,
+      "write_bytes": 205316116480,
+      "read_time": 262,
+      "write_time": 12315729,
+      "read_merged_count": 4,
+      "write_merged_count": 61933,
+      "busy_time": 54426
+    },
+    "free_bytes": 3262121848832,
+    "temporary_private_key_present": false,
+    "far_position_probes": {
+      "train": {
+        "total_tokens": 101806196600,
+        "sequences": 49710056,
+        "sequence_length": 2048,
+        "probed_sequence_ids": [
+          0,
+          12427514,
+          24855028,
+          37282542,
+          49710055
+        ],
+        "token_positions": [
+          0,
+          25451548672,
+          50903097344,
+          76354646016,
+          101806192640
+        ],
+        "status": "passed"
+      },
+      "val": {
+        "total_tokens": 1027063162,
+        "sequences": 501495,
+        "sequence_length": 2048,
+        "probed_sequence_ids": [
+          0,
+          125373,
+          250747,
+          376121,
+          501494
+        ],
+        "token_positions": [
+          0,
+          256763904,
+          513529856,
+          770295808,
+          1027059712
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "node_b": {
+    "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+    "build_id": "031930815222483d979894a6dfcc396ec4efdbd495a9d9fc00351966dbd30a65",
+    "source_count": 150,
+    "complete": true,
+    "own_source_count": 75,
+    "node_index": 1,
+    "preparation_exit_code": "0",
+    "documents": 147639585,
+    "skipped_empty_or_null": 0,
+    "train_tokens": 101806196600,
+    "validation_tokens": 1027063162,
+    "shard_count": 3395,
+    "token_bytes": 205666519524,
+    "document_index_bytes": 8415456345,
+    "local_integrity_verification": {
+      "complete": true,
+      "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+      "side": "mirror-node",
+      "source_count": 150,
+      "verified_sha256": true
+    },
+    "preparation_wall_seconds_including_monitor_shutdown": 995.3394646644592,
+    "own_tokens_per_second": 51643701.5599784,
+    "own_source_cpu_seconds": 24796.55972,
+    "peak_sampled_preparation_rss_bytes": 5005156352,
+    "last_sampled_node_disk_delta": {
+      "read_count": 374,
+      "write_count": 1609379,
+      "read_bytes": 46723072,
+      "write_bytes": 205113929728,
+      "read_time": 245,
+      "write_time": 11925710,
+      "read_merged_count": 3,
+      "write_merged_count": 63470,
+      "busy_time": 54448
+    },
+    "free_bytes": 3262331396096,
+    "temporary_private_key_present": false,
+    "far_position_probes": {
+      "train": {
+        "total_tokens": 101806196600,
+        "sequences": 49710056,
+        "sequence_length": 2048,
+        "probed_sequence_ids": [
+          0,
+          12427514,
+          24855028,
+          37282542,
+          49710055
+        ],
+        "token_positions": [
+          0,
+          25451548672,
+          50903097344,
+          76354646016,
+          101806192640
+        ],
+        "status": "passed"
+      },
+      "val": {
+        "total_tokens": 1027063162,
+        "sequences": 501495,
+        "sequence_length": 2048,
+        "probed_sequence_ids": [
+          0,
+          125373,
+          250747,
+          376121,
+          501494
+        ],
+        "token_positions": [
+          0,
+          256763904,
+          513529856,
+          770295808,
+          1027059712
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "canonical_mirror_agreement": true,
+  "temporary_mirror_authorizations_remaining": 0
+}

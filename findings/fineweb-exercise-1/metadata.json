@@ -1,0 +1,43 @@
+{
+  "source_sha256": {
+    "configs/fineweb/prepare.json": "bf0992e9303265c8e66b049da9a6c3ce78683c172187e889521b051b827c0de9",
+    "fineweb/README.md": "8c10e4fd49fc690616ea7370cc308db2a12cba51245929cdf34ea5adbcae2e3e",
+    "fineweb/__init__.py": "0f80f3a45b63955ad7428d418016f7b5dea4c620a99bc087c3c7158dd9f34039",
+    "fineweb/analyze.py": "9df53b0a0e6063fa35ec05030d2bcffcd098b9f607bd9aa65a4ac27ccb419f9c",
+    "fineweb/benchmark_input.py": "1da5a1f04719bc804bcb4cb634ab26ebc81b7769ba41af729e1b1bd6356f851b",
+    "fineweb/collect_build.py": "e1bb9042dfb97a6c11ed7aadd8c116cd54046f551c930e7b01762b71c42d4356",
+    "fineweb/dataset.py": "20e3cb09bbec9c41edaa761c67cca5822ff8aafd3d83878a8998a7f34ceec973",
+    "fineweb/launch_input_checks.py": "af41271c8bd1f7e9c9e9ee4b569ff6fe96b182f93818f4735bc5021102ac5238",
+    "fineweb/manifest.py": "76f204e1856fafaa72a734e3ec66bd4d312e07d6fe94ae622144e3c10de30b6e",
+    "fineweb/merge.py": "f0463400fe7b6c2c4e6ec7348db8f1c077390bbe4627e03b5e86dfc618dab9bb",
+    "fineweb/monitor.py": "c695cb1aeeda0c863b0cf17dafb5b751b3ac2c55383defab0a220be1b5d47cb1",
+    "fineweb/prepare.py": "dc8525aba43c19471979afbe43657cc263ed1cc130222d894c289d5955afffe6",
+    "fineweb/replicate.py": "7d23cc3676e274a1a263e5908b6299afda653036a43a7807e287f196a65692fa",
+    "fineweb/requirements.txt": "c62c18fd9da85198274e683c43b6358c7dea56b35040956b058e5eb93195c0b7",
+    "fineweb/run_prepare.sh": "8bdf52a16c0b9deddd080f0b1b7fa6a14145b285d21058904c761c860107c24d",
+    "fineweb/sampler.py": "1a26be331a27a35bb82510cf1f6c689e922acabe2132d8f1a8ea0036e1b4e1ae",
+    "fineweb/status.py": "a5d69dd6de29c516af809ff403e204fb110ec100869d2b0a9be565d66d6cba65",
+    "fineweb/train.py": "de3629a6ab21e67c5ad67343596f787dda351fc21abc481d73360d8b84339824",
+    "fineweb/verify.py": "872d922944db8b33d0033e983b25ae7b71e09ed2463ba28e445b5234e330fefd",
+    "fineweb/watch_verify.py": "d80bdb4224372983d5a8aaa59d626f5612ae8ce1ca144229704b373eaa53a90f",
+    "tests/fineweb/test_pipeline.py": "12c815c7a59622afe76f0ce0d8b8cd6c6bfc38f23235f667fe623378d3a455f3"
+  },
+  "legacy_source_sha256": {
+    "data.py": "10c6bf5846740ec3d409d51e1e5c891f17e20715c0e53b5c08be143ce80d3407",
+    "train.py": "dce0492849d289393bd951b9669fb8721d425704929b577b5c45b9995b4bb365",
+    "train_ddp.py": "2b7606f513e54c864267f3a7f0dbe5faeab3375131be8df40aef6774efae13d1",
+    "model.py": "b33e9f1d3b33670ad9a593204c0d848bd927acd216b3d206320f8db41db68de4"
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "tiktoken": "0.14.0",
+    "numpy": "2.5.4",
+    "pyarrow": "23.0.0",
+    "psutil": "7.2.2"
+  },
+  "source_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+  "full_build_id": "031930815222483d979894a6dfcc396ec4efdbd495a9d9fc00351966dbd30a65",
+  "final_manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+  "ordering_version": "source-groups-v1",
+  "git_base": "7650b31a2d7da4e81997bb42306f3cc5914bbb3a"
+}

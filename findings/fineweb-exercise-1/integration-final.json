@@ -1,0 +1,21 @@
+{
+  "data_cursor": {
+    "dropped_sequences_per_epoch": 14,
+    "local_batch": 2,
+    "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+    "next_global_batch": 4,
+    "ordering_version": "source-groups-v1",
+    "seed": 42,
+    "seq_length": 128,
+    "world_size": 16
+  },
+  "elapsed_seconds": 2.507613881956786,
+  "final_parameter_sha256": "160c49113b941e5e47f667dc5882e9a7f1603de6ca7609c1b33266e8fc7a2274",
+  "final_validation_loss": 10.707229614257812,
+  "manifest_id": "9b08e06a77f65a9601778c34d44ba62386b79c23ba99a095eb9bcbc3567e90f8",
+  "parameter_count": 5060832,
+  "purpose": "FineWeb data integration; not a realistic workload scaling result",
+  "replicas_identical": true,
+  "steps": 4,
+  "world_size": 16
+}

@@ -1,0 +1,3 @@
+# Add to the existing pinned training runtime; do not upgrade Torch or tiktoken.
+pyarrow==23.0.0
+psutil==7.2.2

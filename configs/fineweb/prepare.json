@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "tokenizer": "gpt2",
+  "tiktoken_version": "0.14.0",
+  "dtype": "<u2",
+  "split_rule": "sha256-raw-utf8-first8-big-mod10000-v1",
+  "validation_buckets": 100,
+  "eod_token": 50256,
+  "cross_document_attention": true,
+  "shard_tokens": 32000000
+}
